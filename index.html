@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaapi Corner - Café</title>
+
+<style>
+
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #4E342E;
+  --background-color: #FFF8E7;
+  --accent-color: #C2410C;
+  --text-color: #3E2723;
+  --heading-font: Georgia, serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body-font);
+  background: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+}
+
+header {
+  background: white;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px #0001;
+}
+
+.logo {
+  color: var(--main-color);
+  font-size: 23px;
+  font-weight: bold;
+}
+
+nav a {
+  margin: 10px;
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--accent-color);
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+section {
+  padding: 60px 8%;
+  text-align: center;
+}
+
+.section-title {
+  color: var(--main-color);
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+/* HERO SECTION */
+
+.hero {
+  background: linear-gradient(120deg, #4E342E, #795548);
+  color: white;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 45px;
+  line-height: 1.3;
+}
+
+.hero p {
+  font-size: 17px;
+  margin: 20px auto;
+  max-width: 650px;
+}
+
+.hero-icon {
+  font-size: 75px;
+  margin: 20px;
+}
+
+/* BUTTON DESIGN */
+
+.btn {
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  padding: 12px 25px;
+  border-radius: var(--corner);
+  text-decoration: none;
+  margin-top: 15px;
+  transition: var(--hover-time);
+}
+
+.btn:hover {
+  background: var(--main-color);
+  transform: translateY(-3px);
+}
+
+/* ABOUT SECTION */
+
+.about {
+  background: white;
+}
+
+.about-box {
+  background: var(--background-color);
+  padding: 30px;
+  border-radius: var(--corner);
+  max-width: 900px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+/* TODAY'S SPECIAL SECTION */
+
+.special {
+  background: #EFEBE9;
+}
+
+.special-box {
+  background: white;
+  max-width: 600px;
+  margin: auto;
+  padding: 30px;
+  border-radius: var(--corner);
+  border: 2px solid #A1887F;
+  transition: transform var(--hover-time);
+}
+
+.special-box:hover {
+  transform: translateY(var(--hover-lift));
+}
+
+.special-icon {
+  font-size: 65px;
+}
+
+.special-box h3 {
+  color: var(--main-color);
+  font-size: 23px;
+}
+
+.special-price {
+  color: var(--accent-color);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+/* MENU SECTION */
+
+.menu {
+  background: var(--background-color);
+}
+
+.filter-buttons {
+  margin-bottom: 35px;
+}
+
+.filter-btn {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  margin: 5px;
+  border-radius: var(--corner);
+  cursor: pointer;
+  font-size: 14px;
+  transition: var(--hover-time);
+}
+
+.filter-btn:hover {
+  background: var(--main-color);
+}
+
+.filter-btn.active {
+  background: var(--main-color);
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.menu-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.menu-card {
+  background: white;
+  padding: 25px;
+  border-radius: var(--corner);
+  box-shadow: 0 4px 12px #0001;
+  transition: transform var(--hover-time);
+}
+
+.menu-card:hover {
+  transform: translateY(var(--hover-lift));
+}
+
+.menu-card h3 {
+  color: var(--main-color);
+}
+
+.menu-icon {
+  font-size: 50px;
+}
+
+.menu-card p {
+  font-size: 14px;
+}
+
+.menu-price {
+  color: var(--accent-color);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.food-type {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.veg {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.nonveg {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.menu-card.hidden {
+  display: none;
+}
+
+/* OPENING HOURS SECTION */
+
+.hours {
+  background: white;
+}
+
+.hours-box {
+  background: var(--background-color);
+  padding: 30px;
+  max-width: 500px;
+  margin: auto;
+  border-radius: var(--corner);
+}
+
+.hours-box h3 {
+  color: var(--main-color);
+}
+
+/* CONTACT SECTION */
+
+.contact {
+  background: var(--main-color);
+  color: white;
+}
+
+.contact h2 {
+  color: white;
+}
+
+.contact p {
+  margin: 12px;
+}
+
+/* FOOTER SECTION */
+
+footer {
+  background: #2D1B17;
+  padding: 25px;
+  text-align: center;
+  color: white;
+  font-size: 13px;
+}
+
+footer span {
+  color: #FFCC80;
+}
+
+/* SCROLL FADE ANIMATION */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(var(--fade-distance));
+  transition: opacity var(--fade-time),
+              transform var(--fade-time);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+  .menu-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  header {
+    flex-wrap: wrap;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    padding-top: 15px;
+  }
+
+  nav.active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  nav a {
+    margin: 8px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .menu-container {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 50px 6%;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER SECTION -->
+
+<header>
+
+  <div class="logo">☕ Kaapi Corner</div>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <nav id="navbar">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#special">Special</a>
+    <a href="#menu">Menu</a>
+    <a href="#hours">Hours</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero fade-in" id="home">
+
+  <div class="hero-icon">☕ 🥪 🍰</div>
+
+  <h1>
+    Fresh filter coffee,<br>
+    warm conversations
+  </h1>
+
+  <p>
+    Welcome to Kaapi Corner!
+    Enjoy freshly prepared coffee, delicious snacks
+    and a warm atmosphere with your friends and family.
+  </p>
+
+  <a href="#menu" class="btn">See Our Menu →</a>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about fade-in" id="about">
+
+  <h2 class="section-title">About Kaapi Corner</h2>
+
+  <div class="about-box">
+
+    <p>
+      Welcome to Kaapi Corner, a cozy café where great
+      food meets warm conversations.
+
+      Whether you are a student looking for a refreshing
+      break, a family spending quality time or an office
+      worker enjoying a coffee break, we welcome everyone.
+
+      Enjoy our delicious snacks, refreshing tea and
+      freshly prepared filter coffee.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- TODAY'S SPECIAL SECTION -->
+
+<section class="special" id="special">
+
+  <h2 class="section-title fade-in">Today's Special ⭐</h2>
+
+  <div class="special-box fade-in">
+
+    <div class="special-icon">☕ 🥪</div>
+
+    <h3>Filter Coffee with Veg Sandwich</h3>
+
+    <p>
+      Enjoy our refreshing filter coffee with
+      a delicious vegetable sandwich.
+    </p>
+
+    <div class="special-price">₹100</div>
+
+    <p>⭐ Special Combo Offer</p>
+
+  </div>
+
+</section>
+
+<!-- MENU SECTION -->
+
+<section class="menu" id="menu">
+
+  <h2 class="section-title fade-in">Our Delicious Menu</h2>
+
+  <!-- MENU FILTER BUTTONS -->
+
+  <div class="filter-buttons fade-in">
+
+    <button class="filter-btn active"
+      onclick="filterMenu('all', this)">
+      All
+    </button>
+
+    <button class="filter-btn"
+      onclick="filterMenu('veg', this)">
+      Veg 🟢
+    </button>
+
+    <button class="filter-btn"
+      onclick="filterMenu('nonveg', this)">
+      Non-Veg 🔴
+    </button>
+
+  </div>
+
+  <!-- MENU CARDS -->
+
+  <div class="menu-container">
+
+    <!-- FILTER COFFEE -->
+
+    <div class="menu-card fade-in" data-type="veg">
+
+      <div class="menu-icon">☕</div>
+
+      <h3>Filter Coffee</h3>
+
+      <p>Fresh and aromatic South Indian filter coffee.</p>
+
+      <div class="menu-price">₹30</div>
+
+      <span class="food-type veg">🟢 Veg</span>
+
+    </div>
+
+    <!-- MASALA TEA -->
+
+    <div class="menu-card fade-in" data-type="veg">
+
+      <div class="menu-icon">🍵</div>
+
+      <h3>Masala Tea</h3>
+
+      <p>Refreshing tea with delicious masala flavours.</p>
+
+      <div class="menu-price">₹25</div>
+
+      <span class="food-type veg">🟢 Veg</span>
+
+    </div>
+
+    <!-- VEG SANDWICH -->
+
+    <div class="menu-card fade-in" data-type="veg">
+
+      <div class="menu-icon">🥪</div>
+
+      <h3>Veg Sandwich</h3>
+
+      <p>Fresh vegetable sandwich with tasty fillings.</p>
+
+      <div class="menu-price">₹80</div>
+
+      <span class="food-type veg">🟢 Veg</span>
+
+    </div>
+
+    <!-- CHICKEN ROLL -->
+
+    <div class="menu-card fade-in" data-type="nonveg">
+
+      <div class="menu-icon">🌯</div>
+
+      <h3>Chicken Roll</h3>
+
+      <p>Delicious chicken roll with flavourful filling.</p>
+
+      <div class="menu-price">₹120</div>
+
+      <span class="food-type nonveg">🔴 Non-Veg</span>
+
+    </div>
+
+    <!-- EGG PUFF -->
+
+    <div class="menu-card fade-in" data-type="nonveg">
+
+      <div class="menu-icon">🥐</div>
+
+      <h3>Egg Puff</h3>
+
+      <p>Crispy puff pastry with tasty egg filling.</p>
+
+      <div class="menu-price">₹35</div>
+
+      <span class="food-type nonveg">🔴 Non-Veg</span>
+
+    </div>
+
+    <!-- CHOCOLATE BROWNIE -->
+
+    <div class="menu-card fade-in" data-type="veg">
+
+      <div class="menu-icon">🍫</div>
+
+      <h3>Chocolate Brownie</h3>
+
+      <p>Rich and delicious chocolate brownie.</p>
+
+      <div class="menu-price">₹90</div>
+
+      <span class="food-type veg">🟢 Veg</span>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- OPENING HOURS SECTION -->
+
+<section class="hours fade-in" id="hours">
+
+  <h2 class="section-title">Opening Hours</h2>
+
+  <div class="hours-box">
+
+    <h3>🕒 Visit Kaapi Corner</h3>
+
+    <p>Monday - Sunday</p>
+
+    <h3>7:00 AM - 10:00 PM</h3>
+
+    <p>Open every day. Come and enjoy your favourite food!</p>
+
+  </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact fade-in" id="contact">
+
+  <h2 class="section-title">Contact Us</h2>
+
+  <p>📍 Address: Add details here</p>
+
+  <p>📞 Phone: Add details here</p>
+
+  <p>📧 Email: Add details here</p>
+
+  <p>
+    Visit Kaapi Corner and enjoy fresh coffee
+    with warm conversations!
+  </p>
+
+  <a href="#home" class="btn">Back to Top ↑</a>
+
+</section>
+
+<!-- FOOTER SECTION -->
+
+<footer>
+
+  <p>
+    © 2026 <span>Kaapi Corner</span>.
+    All Rights Reserved.
+  </p>
+
+  <p>Fresh Coffee. Happy Moments. ❤️</p>
+
+</footer>
+
+<script>
+
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const FIRST_FILTER = "all";
+
+// MOBILE MENU FUNCTION
+
+function toggleMenu() {
+
+  const navbar = document.getElementById("navbar");
+
+  navbar.classList.toggle("active");
+
+}
+
+// CLOSE MENU AFTER CLICK
+
+document.querySelectorAll("nav a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    document.getElementById("navbar")
+      .classList.remove("active");
+
+  });
+
+});
+
+// MENU FILTER FUNCTION
+
+function filterMenu(type, button) {
+
+  const cards = document.querySelectorAll(".menu-card");
+
+  cards.forEach(card => {
+
+    if (type === "all" || card.dataset.type === type) {
+
+      card.classList.remove("hidden");
+
+    } else {
+
+      card.classList.add("hidden");
+
+    }
+
+  });
+
+  // UPDATE ACTIVE BUTTON
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+
+    btn.classList.remove("active");
+
+  });
+
+  button.classList.add("active");
+
+}
+
+// SET INITIAL FILTER
+
+const firstButton = document.querySelector(
+  `.filter-btn[onclick*="'${FIRST_FILTER}'"]`
+);
+
+if (firstButton) {
+
+  filterMenu(FIRST_FILTER, firstButton);
+
+}
+
+// SCROLL FADE ANIMATION
+
+const observer = new IntersectionObserver(
+
+  (entries) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  },
+
+  {
+    threshold: FADE_START
+  }
+
+);
+
+document.querySelectorAll(".fade-in").forEach(element => {
+
+  observer.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>
